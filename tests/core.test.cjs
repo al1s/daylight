@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const C = require('../diary-core.js');
+const C = require(require('node:fs').existsSync(__dirname+'/../dist/diary-core.js')?'../dist/diary-core.js':'../diary-core.js');
 function day(offset) { const d = new Date(); d.setDate(d.getDate() + offset); return C.today(d); }
 function entry(offset, fields) { return C.normalize(Object.assign(C.blank(day(offset)), fields)); }
 test('blank and explicit zero remain distinct, including paired statistics', function () {
@@ -29,7 +29,7 @@ test('validation rejects invalid dates, scores, types, options, and unknown back
   assert.throws(function () { entry(0, { painLocations: ['not an area'] }); });
   assert.throws(function () { C.normalize({ date: '2026-02-30' }); });
   assert.throws(function () { C.normalize({ date: day(1) }); });
-  assert.throws(function () { C.readBackup({ app: C.APP, schemaVersion: 2, entries: [] }); });
+  assert.throws(function () { C.readBackup({ app: C.APP, schemaVersion: 99, entries: [] }); });
 });
 test('hidden conditional fields do not leak stale symptoms', function () {
   const e = entry(0, { painStatus: 0, painScore: 9, painLocations: ['Right side'], painDuration: '1–3 hours', vomiting: 0, vomitingTime: '10:00', medicationTaken: 0, medicationTime: '21:00' });

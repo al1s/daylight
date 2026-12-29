@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'daylight-notebook-v1';
-const FILES = ['./', './index.html', './app.css', './app.js', './diary-core.js', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
+const CACHE = 'daylight-notebook-v22';
+const FILES = ['./', './index.html', './app.css?v=22', './app.js?v=22', './insights.js?v=22', './storage.js?v=22', './diary-core.js?v=22', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 const PATHS = new Set(FILES.map(function (path) { return new URL(path, self.location.href).pathname; }));
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
